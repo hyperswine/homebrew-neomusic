@@ -7,16 +7,24 @@ on:
   workflow_dispatch:
 
 jobs:
-  macos:
-    runs-on: macos-15   # arm64
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Linux Homebrew and tap this checkout
+        if: runner.os == 'Linux'
+        uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022
       - name: Tap this checkout
+        if: runner.os == 'macOS'
+        run: brew tap hyperswine/neomusic "$GITHUB_WORKSPACE"
+      - name: Verify the tested revision
         run: |
-          brew update
-          mkdir -p "$(brew --repository)/Library/Taps/hyperswine"
-          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/hyperswine/homebrew-neomusic"
+          test "$(git -C "$(brew --repository hyperswine/neomusic)" rev-parse HEAD)" = "$(git rev-parse HEAD)"
           brew trust hyperswine/neomusic
       - name: brew style
         run: brew style hyperswine/neomusic
