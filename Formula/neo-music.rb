@@ -6,6 +6,10 @@ class NeoMusic < Formula
   license "GPL-3.0-only"
   head "https://github.com/hyperswine/neomusic.git", branch: "main"
 
+  # Builds need ghc@9.8, which Homebrew disabled on 2026-12-08. neomusic 1.0
+  # ships as a prebuilt binary formula, renamed to neomusic, in hyperswine/tap.
+  deprecate! date: "2026-12-14", because: "has moved to hyperswine/tap/neomusic"
+
   depends_on "cabal-install" => :build
   depends_on "ghc@9.8" => :build
   depends_on "ffmpeg"
