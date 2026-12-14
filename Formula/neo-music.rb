@@ -8,7 +8,7 @@ class NeoMusic < Formula
 
   # Builds need ghc@9.8, which Homebrew disabled on 2026-12-08. neomusic 1.0
   # ships as a prebuilt binary formula, renamed to neomusic, in hyperswine/tap.
-  deprecate! date: "2026-12-14", because: "has moved to hyperswine/tap/neomusic (brew install hyperswine/tap/neomusic)"
+  deprecate! date: "2026-12-14", because: "has moved to hyperswine/tap/neomusic"
 
   depends_on "cabal-install" => :build
   depends_on "ghc@9.8" => :build
