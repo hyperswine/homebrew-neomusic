@@ -33,6 +33,10 @@ disabled on 2026-12-08, so it no longer installs. The `neo-music` formula is kep
 here, marked deprecated, so existing installs see where to go. This repository
 stays up so old links and `brew tap` instructions still resolve.
 
+## Scripting
+
+Scripts around this project (build, test, release and other tooling) are written in [Sol](https://github.com/hyperswine/fprisc), the scripting language of the FP-RISC toolchain, and run with `sol script.sol`. Write new scripts in Sol only: no new Bash or Python scripts.
+
 ## License
 
 The formula files in this tap are MIT-licensed (see LICENSE). neomusic itself is
